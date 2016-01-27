@@ -8,17 +8,32 @@ In this repository, we provide the Matlab code to replicate the paper results gi
 
 ### Data Description
 
-As a result of the randomized experiment, we collect the data user conversion and ad exposure indicators for all the visiting users of the study, placebo (in case of design 3(d)), and control groups. We note that all the visiting users must be consider as the experiment population. 
+As described in the section 2.3 of the paper, we randomized all visiting users to a set of publisher websites where the ad is potentially displayed. As a result, the focal ad (or placebo ad) is displayed to a subset of these users in the study group (or placebo group). 
 
-    % Table 3 data input:
+As a result of the randomized experiment, we collect the data user conversion and ad exposure indicators for all the visiting users of the study, placebo (in case of Fig 3(d) design), and control groups. We note that all the visiting users must be considered as the experiment population. See section 4.1 of the paper for details of the data collection. 
+
+In section 3, we consider the two-arm design of Fig 3(c). Algorithm 1 and the results of table 7 require the vector of user counts depicted by Table 3. The vector should be in the ordered displayed by this tables as follows:
+
+    % Table 3 data Notation
     %
-    % Row 6: outMat(6) = N_{1S}^1 
-    % Row 5: outMat(5) = N_{1S}^0
-    % Row 4: outMat(4) = N_{0S}^1
-    % Row 3: outMat(3) = N_{0S}^0
-    % Row 2: outMat(2) = N_{{0,1}C}^1
-    % Row 1: outMat(1) = N_{{0,1}C}^0
+    % Control group Z=C, 
+    % vect(1) = N_{{0,1}C}^0
+    % vect(2) = N_{{0,1}C}^1
+    %
+    % Study Group Z=S
+    % vect(3) = N_{0S}^0
+    % vect(4) = N_{0S}^1
+    % vect(5) = N_{1S}^0
+    % vect(6) = N_{1S}^1 
 
+For the case of the data analyzed by the paper (Campaign 1 and Campaign 2 of Table 4), we have:
+
+    % Data Campaign 1
+    vect_camp1 = [1560146;400;12010058;2387;5708558;2599];
+    
+    % Data Campaign 2
+    % vect_camp2 = [2803640;734;18681097;3170;2584728;2685];
+    
 
 ### Campaign effect on the overall visiting users
 
