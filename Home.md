@@ -1,3 +1,33 @@
+(in progress)
+
+## Where to Start
+
+In our paper, we propose a randomized experimental design (section 2) to evaluate the online display ad effect on the probability of online user conversions. To collect this data, we collaborate with AOL (Advertising.com) ad network to run the randomized experiments in their proprietary system. 
+
+In this repository, we provide the Matlab code to replicate the paper results given the aggregate data from a previously run experiment. As result the focus of this code is at the effect estimation and user targeting phases. 
+
+### Data Description
+
+As a result of the randomized experiment, we collect the data user conversion and ad exposure indicators for all the visiting users of the study, placebo (in case of design 3(d)), and control groups. We note that all the visiting users must be consider as the experiment population. 
+
+    % Table 3 data input:
+    %
+    % Row 6: outMat(6) = N_{1S}^1 
+    % Row 5: outMat(5) = N_{1S}^0
+    % Row 4: outMat(4) = N_{0S}^1
+    % Row 3: outMat(3) = N_{0S}^0
+    % Row 2: outMat(2) = N_{{0,1}C}^1
+    % Row 1: outMat(1) = N_{{0,1}C}^0
+
+
+### Campaign effect on the overall visiting users
+
+To estimate the campaign effect on the overall visiting users, based on Eq 6, we need to run the function [AB_campTreat.m](./../tree/master/Matlab/AB_campTreat.m). 
+
+## Replicating Results
+
+## Function Index
+
 File description in alphabetical order:
 
 - [AB_campTreat.m](./../tree/master/Matlab/AB_campTreat.m)
