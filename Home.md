@@ -165,7 +165,7 @@ ______________________________________________
 <br> last column of counters_trans represents the user count set 
 <br> F_targ: Targeting function
 ______________________________________________
-- [target_algo_eval.m](./../tree/master/Matlab/target_algo_eval.m)
+- [[target_algo_eval.m|master/Matlab/target_algo_eval.m]](./../tree/master/Matlab/target_algo_eval.m)
 
 <br> -- Training in the first half of the campaign given results of Algorithm 2
 <br> From algorithm 2: beta_samples, gamma_d0_samples, gamma_d1_sample, gamma_n_sample
