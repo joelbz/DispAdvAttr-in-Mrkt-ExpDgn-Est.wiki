@@ -63,6 +63,11 @@ Section 5 of the paper employs the user counts of Table 3 estimated for all user
 
 This dataset is needed to execute Algorithms 2,3 and 4 of Appendices E and F. 
 
+    % Given X_i (i=0:feat_Combinations-1) and p vector size, we assume:
+    % counters_trans(i*4+1,p+1) = N_{0Z}^0
+    % counters_trans(i*4+2,p+1) = N_{0Z}^1
+    % counters_trans(i*4+3,p+1) = N_{1Z}^0
+    % counters_trans(i*4+4,p+1) = N_{1Z}^1
 
 ### Campaign effect on the overall visiting users
 
