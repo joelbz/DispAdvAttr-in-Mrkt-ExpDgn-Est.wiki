@@ -54,6 +54,15 @@ We consider the 3-arm randomized design of Fig 3(d) for campaign 3. In this desi
     % vect(9) = N_{1S}^0
     % vect(10) = N_{1S}^1 
 
+Thus, campaign 3 data (Table 8) becomes:
+
+    % Campaign 3 data
+    vect_camp3 = [5492247,8131,9817552,1182,3713430,583,9938896,1246,3618467,607];
+
+Section 5 of the paper employs the user counts of Table 3 estimated for all user feature value combinations assuming these values are discrete (countable). We analyze user demographic features grouped in ranges (e.g. Male, 35-44 years old, 50K-75K). 
+
+This dataset is needed to execute Algorithms 2,3 and 4 of Appendices E and F. 
+
 
 ### Campaign effect on the overall visiting users
 
