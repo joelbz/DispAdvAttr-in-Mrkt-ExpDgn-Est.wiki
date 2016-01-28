@@ -73,14 +73,9 @@ This dataset is needed to execute Algorithms 2,3 and 4 of Appendices E and F. Th
     % counters_trans(i*8+7,p+1) = N_{1S}^0
     % counters_trans(i*8+8,p+1) = N_{1S}^1
 
+For instance, if the feature value combinations are 84 (assume the possible feature values are 3,4,7 leading to 3*4*7=84), then the size of the user counter matrix would be 8*84=672 rows by 3+1=4 (p=3 features + count column). 
 
-    % Given X_i (i=0:feat_Combinations-1) and p vector size, we assume:
-    % counters_trans(i*4+1,p+1) = N_{0Z}^0
-    % counters_trans(i*4+2,p+1) = N_{0Z}^1
-    % counters_trans(i*4+3,p+1) = N_{1Z}^0
-    % counters_trans(i*4+4,p+1) = N_{1Z}^1
-
-
+We are not allowed to share user demographic data, thus we are not providing the data matrix used by the paper.
 
 ### Campaign effect on the overall visiting users
 
