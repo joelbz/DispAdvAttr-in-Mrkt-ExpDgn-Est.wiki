@@ -77,11 +77,17 @@ For instance, if the feature value combinations are 84 (assume the possible feat
 
 We are not allowed to share user demographic data, thus we are not providing the data matrix used by the paper.
 
-### Campaign effect on the overall visiting users
+### Effect estimation
 
 To estimate the campaign effect on the overall visiting users, based on Eq 6, we need to run the function [AB_campTreat.m](./../tree/master/Matlab/AB_campTreat.m). 
 
+### Targeting Effect Estimation
+
+### Effect Estimation Given User Features
+
 ## Replicating Results
+
+
 
 ## Function Index
 
