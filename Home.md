@@ -4,7 +4,7 @@
 
 In our paper, we propose a randomized experimental design (section 2) to evaluate the online display ad effect on the probability of online user conversions. To collect this data, we collaborate with AOL (Advertising.com) ad network to run the randomized experiments in their proprietary system. 
 
-In this repository, we provide the Matlab code to replicate the paper results given the aggregate data from a previously run experiment. As result the focus of this code is at the effect estimation and user targeting phases. 
+In this repository, we provide the Matlab code to replicate the paper results given the aggregate data from a previously run experiment. Consequently, the focus of this code is at the effect estimation and user targeting phases. 
 
 ### Data Description
 
@@ -12,7 +12,7 @@ As described in the section 2.3 of the paper, we randomized all visiting users t
 
 As a result of the randomized experiment, we collect the data user conversion and ad exposure indicators for all the visiting users of the study, placebo (in case of Fig 3(d) design), and control groups. We note that all the visiting users must be considered as the experiment population. See section 4.1 of the paper for details of the data collection. 
 
-In section 3, we consider the two-arm design of Fig 3(c). Algorithm 1 and the results of table 7 require the vector of user counts depicted by Table 3. The vector should be in the ordered displayed by this tables as follows:
+In section 3, we consider the two-arm randomized design of Fig 3(c). Algorithm 1 and the results of table 7 require the vector of user counts depicted by Table 3. The vector should be in the ordered displayed by this table as follows:
 
     % Table 3 data Notation
     %
@@ -33,7 +33,27 @@ For the case of the data analyzed by the paper (Campaign 1 and Campaign 2 of Tab
     
     % Data Campaign 2
     % vect_camp2 = [2803640;734;18681097;3170;2584728;2685];
-    
+
+We consider the 3-arm randomized design of Fig 3(d) for campaign 3. In this design, we include a Placebo treatment arm to estimate the effect of the campaign presence in the marketplace (see section 2.3). Similar to the notation of Table 3, we assume the user counts of this design based on Table 8 as follows:
+ 
+    % Table 8 data Notation
+    %
+    % Control group Z=C, 
+    % vect(1) = N_{{0,1}C}^0
+    % vect(2) = N_{{0,1}C}^1
+    %
+    % Placebo Group Z=P
+    % vect(3) = N_{0P}^0
+    % vect(4) = N_{0P}^1
+    % vect(5) = N_{1P}^0
+    % vect(6) = N_{1P}^1 
+    %
+    % Study Group Z=S
+    % vect(7) = N_{0S}^0
+    % vect(8) = N_{0S}^1
+    % vect(9) = N_{1S}^0
+    % vect(10) = N_{1S}^1 
+
 
 ### Campaign effect on the overall visiting users
 
