@@ -61,13 +61,26 @@ Thus, campaign 3 data (Table 8) becomes:
 
 Section 5 of the paper employs the user counts of Table 3 estimated for all user feature value combinations assuming these values are discrete (countable). We analyze user demographic features grouped in ranges (e.g. Male, 35-44 years old, 50K-75K). 
 
-This dataset is needed to execute Algorithms 2,3 and 4 of Appendices E and F. 
+This dataset is needed to execute Algorithms 2,3 and 4 of Appendices E and F. The dataset the code assumes these feature value combinations to be repeated 8 times to capture each of the user counts of Table 3 given a vector. For simplicity, we assume a countset of size 8 (as opposed to the 6 counts of Table 3) to filled the unobserved targeting indicator during the Gibbs sampling process.
+  
+    % Given X_i (i=0:feat_Combinations-1) and p vector size, we assume:
+    % counters_trans(i*8+1,p+1) = N_{{0,1}C}^0
+    % counters_trans(i*8+2,p+1) = N_{{0,1}C}^1
+    % counters_trans(i*8+3,p+1) = 0
+    % counters_trans(i*8+4,p+1) = 0
+    % counters_trans(i*8+5,p+1) = N_{0S}^0
+    % counters_trans(i*8+6,p+1) = N_{0S}^1
+    % counters_trans(i*8+7,p+1) = N_{1S}^0
+    % counters_trans(i*8+8,p+1) = N_{1S}^1
+
 
     % Given X_i (i=0:feat_Combinations-1) and p vector size, we assume:
     % counters_trans(i*4+1,p+1) = N_{0Z}^0
     % counters_trans(i*4+2,p+1) = N_{0Z}^1
     % counters_trans(i*4+3,p+1) = N_{1Z}^0
     % counters_trans(i*4+4,p+1) = N_{1Z}^1
+
+
 
 ### Campaign effect on the overall visiting users
 
