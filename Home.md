@@ -159,7 +159,16 @@ To execute the model fitting of Eq 14 (Algorithm 2), we will need the user count
        N_samples = 10000 
        [beta_samples, gamma_d0_samples, gamma_n_samples]= CE_mixture_features_weight(data_features,N_burnin,N_samples,alpha_0);
 
-Similarly to the case of Algorithm 1, the output of the function is a vector of posterior distribution samples for each of the parameters of the model. 
+Similarly to the case of Algorithm 1, the output of the function is a vector of posterior distribution samples for each of the parameters of the model. The output variable mapping is the following:
+
+    % regression vector samples Eq 14 (beta_samples, gamma_d0_samples, gamma_n_samples)
+    %
+    % Variable mapping
+    %
+    % gamma_1C -> gamma_d0
+    % gamma_1S -> gamma_d1
+    % gamm_0 -> gamma_n
+    % beta_sel -> beta
 
 ## Replicating Results
 
@@ -174,7 +183,7 @@ File description in alphabetical order:
 Campaign effect on the overall visiting users, Eq 6
 <br>Table 3 data input
 ______________________________________________
-- [ATE_t_test.m](./../tree/master/Matlab/AB_t_test.m)
+- [ATE_t_test.m](./../tree/master/Matlab/ATE_t_test.m)
 
 Function to estimate the confidence intervals for ATE for Bernoulli likelihood
 ______________________________________________
