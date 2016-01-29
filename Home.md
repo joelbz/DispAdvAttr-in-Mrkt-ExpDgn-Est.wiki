@@ -1,12 +1,12 @@
 (in progress)
 
-## Where to Start
+## Introduction
 
 In our paper, we propose a randomized experimental design (section 2) to evaluate the online display ad effect on the probability of online user conversions. To collect this data, we collaborate with AOL (Advertising.com) ad network to run the randomized experiments in their proprietary system. 
 
 In this repository, we provide the Matlab code to replicate the paper results given the aggregate data from a previously run experiment. Consequently, the focus of this code is at the effect estimation and user targeting phases. 
 
-### Data Description
+## Data Description
 
 As described in the section 2.3 of the paper, we randomized all visiting users to a set of publisher websites where the ad is potentially displayed. As a result, the focal ad (or placebo ad) is displayed to a subset of these users in the study group (or placebo group). 
 
@@ -77,11 +77,9 @@ For instance, if the feature value combinations are 84 (assume the possible feat
 
 We are not allowed to share user demographic data, thus we are not providing the data matrix used by the paper.
 
-### Effect estimation
+## Effect estimation
 
 To estimate the campaign effect on the overall visiting users, based on Eq 6, we need to run the function [AB_campTreat.m](./../tree/master/Matlab/AB_campTreat.m). 
-
-### Targeting Effect Estimation
 
 To execute the model fitting of Eq 5 (Algorithm 1), we will need the user counts of Table 3 as input. For the case of Campaing 1, we can execute the algorithm as follows:
 
@@ -95,14 +93,17 @@ To execute the model fitting of Eq 5 (Algorithm 1), we will need the user counts
 The output of the function is a vector of posterior distribution samples for each of the parameters of the model. To estimate credible intervals from these samples, each vector needs to be ordered and we select the appropriate percentiles (5,50,95). For the case of the effect estimation of Eq 7, we could run the following
 
     % ----------- Eq 7 Metrics ------------------
-    sortDiff = sort(theta_d1_samples - theta_d0_samples);
+    sortDiff = sort(theta_11_samples - theta_10_samples);
     conf_ATE_D1(i,:) = [sortDiff(round(0.05*N_samples)),median(sortDiff),sortDiff(round(0.95*N_samples))];
     
-    sortDiff = sort((theta_d1_samples - theta_d0_samples)./theta_d0_samples);
+    sortDiff = sort((theta_11_samples - theta_10_samples)./theta_10_samples);
     conf_lift_D1(i,:) = [sortDiff(round(0.05*N_samples)),median(sortDiff),sortDiff(round(0.95*N_samples))];
 
 See [run_mixture_priorAnal.m](./../tree/master/Matlab/run_mixture_priorAnal.m) lines 47-65 for one example of how to use the vectors of samples in the estimation of the effect estimations and their credible intervals.
-### Effect Estimation Given User Features
+
+## Targeting Effect Estimation
+
+## Effect Estimation Given User Features
 
 ## Replicating Results
 
