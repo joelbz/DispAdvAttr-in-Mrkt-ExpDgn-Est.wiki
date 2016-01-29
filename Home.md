@@ -101,6 +101,7 @@ The output of the function is a vector of posterior distribution samples for eac
 
 See [run_mixture_priorAnal.m](./../tree/master/Matlab/run_mixture_priorAnal.m) lines 47-65 for one example of how to use the vectors of samples in the estimation of the effect estimations and their credible intervals.
 
+To estimate the effect estimation of the overall campaign (Eq 6), we use the aggregate assig (see Section 3.2)
 ## Targeting Effect Estimation
 
 ## Effect Estimation Given User Features
