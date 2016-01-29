@@ -172,7 +172,21 @@ Similarly to the case of Algorithm 1, the output of the function is a vector of 
 
 ## Replicating Results
 
+### Prior Distribution Effect (Table 3)
 
+[run_mixture_priorAnal.m](./../tree/master/Matlab/run_mixture_priorAnal.m) replicates the analysis of Table 3. The code headers can be modified with the set of prior rates to be tested. 
+
+    % Data Campaign 1
+    outMat_vect = [1560146;400;12010058;2387;5708558;2599];
+    nameFile = 'Camp1_priorAnal';
+    
+    % cr_prior = [0.5,0.01,1e-3];
+    cr_prior = 0.5;
+    run_mixture_priorAnal; % comment the first 11 lines for this changes to be effective
+
+    % output to base saved in the nameFile - Eq 7 Metrics
+    % conf_ATE_D1: credible intervals of the campaign effect on the targeted users
+    % conf_lift_D1: credible intervals of the campaign lift on the targeted users
 
 ## Function Index
 
