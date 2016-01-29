@@ -127,6 +127,19 @@ Given the output of Algorithm 1 (CE_mixture_init), the user selection metrics (E
     PCE_pos_int,PCE_neg_int,PNCE_pos_int,PNCE_neg_int,CDT,CRDT]=...
     target_eval_func_marg(theta_10_samples,theta_11_samples,theta_0_samples,psel_samples);
 
+The output vectors are credible intervals for each of the metrics of section 3.3. The output variable mapping is the following:
+
+    % SelfEff-> CDT			Eq 9
+    % lift_sel-> CRDT		Eq 9
+    % P(D=1|U=Per+)-> Pd1_CE_pos	Eq 11
+    % P(D=1|U=Per-)-> Pd1_CE_neg	Eq 11
+    % P(D=1|U=AB)-> Pd1_NCE_pos	Eq 11
+    % P(D=1|U=NB)-> Pd1_NCE_neg	Eq 11
+    % P(U=Per+)-> PCE_pos_int	
+    % P(U=Per-)-> PCE_neg_int	
+    % P(U=AB)-> PNCE_pos_int	
+    % P(U=NB)-> PNCE_neg_int
+
 ## Effect Estimation Given User Features
 
 To execute the model fitting of Eq 14 (Algorithm 2), we will need the user counts of Table 3 for each feature combination. These feature value combinations need to be repeated 8 times to capture each of the user counts of Table 3 given a vector. For simplicity, we assume a countset of size 8 (as opposed to the 6 counts of Table 3) to filled the unobserved targeting indicator during the Gibbs sampling process.
