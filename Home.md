@@ -172,7 +172,13 @@ Similarly to the case of Algorithm 1, the output of the function is a vector of 
 
 ## Replicating Results
 
-### Prior Distribution Effect (Table 3)
+### Attribution and Effect results for Campaign 1 and 2 (Table 7)
+
+
+
+### Selection Effect Testing and Campaign Presence Effect (Table 10)
+
+### Prior Distribution Effect (Table 13)
 
 [run_mixture_priorAnal.m](./../tree/master/Matlab/run_mixture_priorAnal.m) replicates the analysis of Table 3. The code headers can be modified with the set of prior rates to be tested. 
 
