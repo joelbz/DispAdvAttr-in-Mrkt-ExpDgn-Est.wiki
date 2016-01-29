@@ -101,7 +101,20 @@ The output of the function is a vector of posterior distribution samples for eac
 
 See [run_mixture_priorAnal.m](./../tree/master/Matlab/run_mixture_priorAnal.m) lines 47-65 for one example of how to use the vectors of samples in the estimation of the effect estimations and their credible intervals.
 
-To estimate the effect estimation of the overall campaign (Eq 6), we use the aggregate assig (see Section 3.2)
+To estimate the effect estimation of the overall campaign (Eq 6), we aggregate the user counts by the random treatment assignment indicator keeping the conversion indicator (see Section 3.2). We assume Beta prior distributions, which are updated with the user counts. The script Matlab script [AB_campTreat.m](./../tree/master/Matlab/AB_campTreat.m) executes this estimation given the data of Table 3.  
+
+    % For campaign 1
+    outMat=[1560146;400;12010058;2387;5708558;2599];
+    AB_campTreat.m;
+    % Output Eq 6
+    % ATE_Camp
+    print([lowCD_b,medCD_b,highCD_b])
+    % lift_Camp
+    print([lowCL_b,medCL_b,highCL_b])
+    % Eq 8 (Attribution)
+    print(actAtt_int)
+
+
 ## Targeting Effect Estimation
 
 ## Effect Estimation Given User Features
