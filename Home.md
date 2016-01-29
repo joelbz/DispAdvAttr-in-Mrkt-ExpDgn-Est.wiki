@@ -188,6 +188,8 @@ Similarly to the case of Algorithm 1, the output of the function is a vector of 
     % conf_ATE_D1: credible intervals of the campaign effect on the targeted users
     % conf_lift_D1: credible intervals of the campaign lift on the targeted users
 
+Similarly, for campaign 3 use [run_mixture_priorAnal_Camp3.m](./../tree/master/Matlab/run_mixture_priorAnal_Camp3.m). The output is the same as for Campaigns 1 and 2. The difference is that the campaign 3 results of Table 10 are estimated too. 
+
 ## Function Index
 
 File description in alphabetical order:
