@@ -79,8 +79,6 @@ We are not allowed to share user demographic data, thus we are not providing the
 
 ## Effect estimation
 
-To estimate the campaign effect on the overall visiting users, based on Eq 6, we need to run the function [AB_campTreat.m](./../tree/master/Matlab/AB_campTreat.m). 
-
 To execute the model fitting of Eq 5 (Algorithm 1), we will need the user counts of Table 3 as input. For the case of Campaing 1, we can execute the algorithm as follows:
 
 	vect_camp=[1560146;400;12010058;2387;5708558;2599];
@@ -103,9 +101,9 @@ See [run_mixture_priorAnal.m](./../tree/master/Matlab/run_mixture_priorAnal.m) l
 
 To estimate the effect estimation of the overall campaign (Eq 6), we aggregate the user counts by the random treatment assignment indicator keeping the conversion indicator (see Section 3.2). We assume Beta prior distributions, which are updated with the user counts. The script Matlab script [AB_campTreat.m](./../tree/master/Matlab/AB_campTreat.m) executes this estimation given the data of Table 3.  
 
-    % For campaign 1
+    % For campaign 1 (data)
     outMat=[1560146;400;12010058;2387;5708558;2599];
-    AB_campTreat.m;
+    AB_campTreat;
     % Output Eq 6
     % ATE_Camp
     print([lowCD_b,medCD_b,highCD_b])
@@ -114,10 +112,28 @@ To estimate the effect estimation of the overall campaign (Eq 6), we aggregate t
     % Eq 8 (Attribution)
     print(actAtt_int)
 
-
 ## Targeting Effect Estimation
 
 ## Effect Estimation Given User Features
+
+To execute the model fitting of Eq 14 (Algorithm 2), we will need the user counts of Table 3 for each feature combination. These feature value combinations need to be repeated 8 times to capture each of the user counts of Table 3 given a vector. For simplicity, we assume a countset of size 8 (as opposed to the 6 counts of Table 3) to filled the unobserved targeting indicator during the Gibbs sampling process.
+
+       % Given X_i (i=0:feat_Combinations-1) and p vector size, we assume:
+       % Recall user feature data format
+       % data_features(i*8+1,p+1) = N_{{0,1}C}^0
+       % data_features(i*8+2,p+1) = N_{{0,1}C}^1
+       % data_features(i*8+3,p+1) = 0
+       % data_features(i*8+4,p+1) = 0
+       % data_features(i*8+5,p+1) = N_{0S}^0
+       % data_features(i*8+6,p+1) = N_{0S}^1
+       % data_features(i*8+7,p+1) = N_{1S}^0
+       % data_features(i*8+8,p+1) = N_{1S}^1
+	alpha_0 = 0.5;
+	N_burnin = 2000;
+	N_samples = 10000 
+        [beta_samples, gamma_d0_samples, gamma_n_samples]= CE_mixture_features_weight(data_features,N_burnin,N_samples,alpha_0);
+
+Similarly to the case of Algorithm 1, the output of the function is a vector of posterior distribution samples for each of the parameters of the model. 
 
 ## Replicating Results
 
