@@ -89,11 +89,19 @@ To execute the model fitting of Eq 5 (Algorithm 1), we will need the user counts
 	alpha_0 = 0.5;
 	beta_0 = 0.5;
 	N_burnin = 2000;
-	N_samples = 10000;
-	[psel_samples,theta_11_samples,theta_10_samples,theta_0_samples]=CE_mixture_init(vect_camp,N_burnin,N_samples,alpha_0,beta_0);
+	N_samples = 10000 
+    [psel_samples,theta_11_samples,theta_10_samples,theta_0_samples]=CE_mixture_init(vect_camp,N_burnin,N_samples,alpha_0,beta_0);
 
-The of the function is a vector of posterior distribution samples for each of the parameters of the model. To estimate credible intervals from these samples, each vector needs to be ordered and we select the appropriate percentiles (5,50,95). See [run_mixture_priorAnal.m](./../tree/master/Matlab/run_mixture_priorAnal.m) lines 47-65 for one example of how to use the vectors of samples in the estimation of the effect estimations and their credible intervals.
+The output of the function is a vector of posterior distribution samples for each of the parameters of the model. To estimate credible intervals from these samples, each vector needs to be ordered and we select the appropriate percentiles (5,50,95). For the case of the effect estimation of Eq 7, we could run the following
 
+    % ----------- Eq 7 Metrics ------------------
+    sortDiff = sort(theta_d1_samples - theta_d0_samples);
+    conf_ATE_D1(i,:) = [sortDiff(round(0.05*N_samples)),median(sortDiff),sortDiff(round(0.95*N_samples))];
+    
+    sortDiff = sort((theta_d1_samples - theta_d0_samples)./theta_d0_samples);
+    conf_lift_D1(i,:) = [sortDiff(round(0.05*N_samples)),median(sortDiff),sortDiff(round(0.95*N_samples))];
+
+See [run_mixture_priorAnal.m](./../tree/master/Matlab/run_mixture_priorAnal.m) lines 47-65 for one example of how to use the vectors of samples in the estimation of the effect estimations and their credible intervals.
 ### Effect Estimation Given User Features
 
 ## Replicating Results
