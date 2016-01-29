@@ -128,10 +128,10 @@ To execute the model fitting of Eq 14 (Algorithm 2), we will need the user count
        % data_features(i*8+6,p+1) = N_{0S}^1
        % data_features(i*8+7,p+1) = N_{1S}^0
        % data_features(i*8+8,p+1) = N_{1S}^1
-	alpha_0 = 0.5;
-	N_burnin = 2000;
-	N_samples = 10000 
-        [beta_samples, gamma_d0_samples, gamma_n_samples]= CE_mixture_features_weight(data_features,N_burnin,N_samples,alpha_0);
+       alpha_0 = 0.5;
+       N_burnin = 2000;
+       N_samples = 10000 
+       [beta_samples, gamma_d0_samples, gamma_n_samples]= CE_mixture_features_weight(data_features,N_burnin,N_samples,alpha_0);
 
 Similarly to the case of Algorithm 1, the output of the function is a vector of posterior distribution samples for each of the parameters of the model. 
 
