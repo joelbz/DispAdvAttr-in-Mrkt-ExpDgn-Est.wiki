@@ -112,7 +112,20 @@ To estimate the effect estimation of the overall campaign (Eq 6), we aggregate t
     % Eq 8 (Attribution)
     print(actAtt_int)
 
-## Targeting Effect Estimation
+## User Selection Characterization
+
+Given the output of Algorithm 1 (CE_mixture_init), the user selection metrics (Eqs 9-11), are estimated by [target_eval_func_marg.m](./../tree/master/Matlab/target_eval_func_marg.m) function. 
+
+	vect_camp=[1560146;400;12010058;2387;5708558;2599];
+	alpha_0 = 0.5;
+	beta_0 = 0.5;
+	N_burnin = 2000;
+	N_samples = 10000 
+    [psel_samples,theta_11_samples,theta_10_samples,theta_0_samples]=...
+	CE_mixture_init(vect_camp,N_burnin,N_samples,alpha_0,beta_0);
+	[Pd1_CE_pos,Pd1_CE_neg,Pd1_NCE_pos,Pd1_NCE_neg, ...
+    PCE_pos_int,PCE_neg_int,PNCE_pos_int,PNCE_neg_int,CDT,CRDT]=...
+    target_eval_func_marg(theta_10_samples,theta_11_samples,theta_0_samples,psel_samples);
 
 ## Effect Estimation Given User Features
 
@@ -245,6 +258,6 @@ ______________________________________________
 - [target_eval_func_marg.m](./../tree/master/Matlab/target_eval_func_marg.m)
 
 <br> Function to generate the targeting evaluation metrics of section 3.3
-<br> The input are the vectors of Gibb samples from Algorithm 1 (Eq 5)
+<br> The input are the vectors of Gibbs samples from Algorithm 1 (Eq 5)
 <br> The output are the posterior intervals for the metrics of section 3.3
 
