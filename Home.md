@@ -83,6 +83,17 @@ To estimate the campaign effect on the overall visiting users, based on Eq 6, we
 
 ### Targeting Effect Estimation
 
+To execute the model fitting of Eq 5 (Algorithm 1), we will need the user counts of Table 3 as input. For the case of Campaing 1, we can execute the algorithm as follows:
+
+	vect_camp=[1560146;400;12010058;2387;5708558;2599];
+	alpha_0 = 0.5;
+	beta_0 = 0.5;
+	N_burnin = 2000;
+	N_samples = 10000;
+	[psel_samples,theta_11_samples,theta_10_samples,theta_0_samples]=CE_mixture_init(vect_camp,N_burnin,N_samples,alpha_0,beta_0);
+
+The of the function is a vector of posterior distribution samples for each of the parameters of the model. To estimate credible intervals from these samples, each vector needs to be ordered and we select the appropriate percentiles (5,50,95). See [run_mixture_priorAnal.m](./../tree/master/Matlab/run_mixture_priorAnal.m) lines 47-65 for one example of how to use the vectors of samples in the estimation of the effect estimations and their credible intervals.
+
 ### Effect Estimation Given User Features
 
 ## Replicating Results
