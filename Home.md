@@ -174,11 +174,20 @@ Similarly to the case of Algorithm 1, the output of the function is a vector of 
 
 ### Attribution and Effect results for Campaign 1 and 2 (Table 7)
 
+To replicate the campaign attribution results of Table 7, we run  [run_mixture_priorAnal.m](./../tree/master/Matlab/run_mixture_priorAnal_Camp3.m). The code is self-contained and includes the data in the first lines of the file. The default is the use of campaign 1. To analyze campaign 2 data, uncomment the lines 7-8. 
+
+    % Campaign 1 results of Table 7
+    run_mixture_priorAnal
+    % Results are saved in the file 'Camp1_priorAnal_Result_done.mat'
+    
+    % output to base saved in the nameFile - Eq 7 Metrics
+    % conf_ATE_D1: credible intervals of the campaign effect on the targeted users
+    % conf_lift_D1: credible intervals of the campaign lift on the targeted users
 
 
 ### Selection Effect Testing and Campaign Presence Effect (Table 10)
 
-To replicate the validation of the placebo treatment arm of campaign 3 and the campaign presence effect, run  [run_mixture_priorAnal_Camp3.m](./../tree/master/Matlab/run_mixture_priorAnal_Camp3.m). The code is self-contained and includes the data is included in the first lines of the file.
+To replicate the validation of the placebo treatment arm of campaign 3 and the campaign presence effect, run  [run_mixture_priorAnal_Camp3.m](./../tree/master/Matlab/run_mixture_priorAnal_Camp3.m). The code is self-contained and the data is included in the first lines of the file.
 
     % Campaign 3 results of Table 10
     run_mixture_priorAnal_Camp3
