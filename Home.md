@@ -214,6 +214,22 @@ To replicate the validation of the placebo treatment arm of campaign 3 and the c
 
 Similarly, for campaign 3 use [run_mixture_priorAnal_Camp3.m](./../tree/master/Matlab/run_mixture_priorAnal_Camp3.m). The output is the same as for Campaigns 1 and 2. The difference is that the campaign 3 results of Table 10 are estimated too. 
 
+### Estimation Power as Function of Model Parameters (Fig 6)
+
+Figure 6 shows the estimation power as a function of (a) total user population in millions, (b) user selection probability, (c) campaign lift on the users selected for ad exposure. To replicate the following functions would need to be run: 
+
+    % Based on the Bayesian Estimation of Algorithm 1
+    sim_Fig6_bayesian_Nt     % Fig 6(a)
+    sim_Fig6_bayesian_pd     % Fig 6(b)
+    sim_Fig6_bayesian_lift   % Fig 6(c)
+
+    % Based on the method of moments of Eq 19
+    sim_Fig6_moments_Nt     % Fig 6(a)
+    sim_Fig6_moments_pd     % Fig 6(b)
+    sim_Fig6_moments_lift   % Fig 6(c)
+
+Each function contains the parameters we assumed for the experiment. 
+
 ## Function Index
 
 File description in alphabetical order:
