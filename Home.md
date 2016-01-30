@@ -180,19 +180,19 @@ Similarly to the case of Algorithm 1, the output of the function is a vector of 
 
 To replicate the validation of the placebo treatment arm of campaign 3 and the campaign presence effect, run  [run_mixture_priorAnal_Camp3.m](./../tree/master/Matlab/run_mixture_priorAnal_Camp3.m). The code is self-contained and includes the data is included in the first lines of the file.
 
-   % Campaign 3 results of Table 10
-   run_mixture_priorAnal_Camp3
-   % Results are saved in the file 'Camp3_priorAnal_full_Result_done.mat'
-   
-   % Output: credible intervals for the ATE and lifts
-   % conf_ATE_ad
-   % conf_ATE_market
-   % conf_ACL_ad
-   % conf_ACL_market
-   % conf_Delta_select
-   % conf_Delta_select_lift
-   % conf_Delta_convert
-   % conf_Delta_convert_lif
+    % Campaign 3 results of Table 10
+    run_mixture_priorAnal_Camp3
+    % Results are saved in the file 'Camp3_priorAnal_full_Result_done.mat'
+    
+    % Output: credible intervals for the ATE and lifts
+    % conf_ATE_ad
+    % conf_ATE_market
+    % conf_ACL_ad
+    % conf_ACL_market
+    % conf_Delta_select
+    % conf_Delta_select_lift
+    % conf_Delta_convert
+    % conf_Delta_convert_lif
 
 
 
