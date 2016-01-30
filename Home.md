@@ -178,6 +178,24 @@ Similarly to the case of Algorithm 1, the output of the function is a vector of 
 
 ### Selection Effect Testing and Campaign Presence Effect (Table 10)
 
+To replicate the validation of the placebo treatment arm of campaign 3 and the campaign presence effect, run  [run_mixture_priorAnal_Camp3.m](./../tree/master/Matlab/run_mixture_priorAnal_Camp3.m). The code is self-contained and includes the data is included in the first lines of the file.
+
+   % Campaign 3 results of Table 10
+   run_mixture_priorAnal_Camp3
+   % Results are saved in the file 'Camp3_priorAnal_full_Result_done.mat'
+   
+   % Output: credible intervals for the ATE and lifts
+   % conf_ATE_ad
+   % conf_ATE_market
+   % conf_ACL_ad
+   % conf_ACL_market
+   % conf_Delta_select
+   % conf_Delta_select_lift
+   % conf_Delta_convert
+   % conf_Delta_convert_lif
+
+
+
 ### Prior Distribution Effect (Table 13)
 
 [run_mixture_priorAnal.m](./../tree/master/Matlab/run_mixture_priorAnal.m) replicates the analysis of Table 3. The code headers can be modified with the set of prior rates to be tested. 
