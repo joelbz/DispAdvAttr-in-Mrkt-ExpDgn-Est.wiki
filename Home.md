@@ -157,7 +157,7 @@ To execute the model fitting of Eq 14 (Algorithm 2), we will need the user count
        alpha_0 = 0.5;
        N_burnin = 2000;
        N_samples = 10000 
-       [beta_samples, gamma_d0_samples, gamma_n_samples]= CE_mixture_features_weight(data_features,N_burnin,N_samples,alpha_0);
+       [beta_samples, gamma_d0_samples, gamma_d1_samples,gamma_n_samples]= CE_mixture_features_weight(data_features,N_burnin,N_samples,alpha_0);
 
 Similarly to the case of Algorithm 1, the output of the function is a vector of posterior distribution samples for each of the parameters of the model. The output variable mapping is the following:
 
@@ -194,7 +194,18 @@ To replicate the validation of the placebo treatment arm of campaign 3 and the c
     % conf_Delta_convert
     % conf_Delta_convert_lif
 
+### Campaign Effect for Different Targeting Policies (Table 12)
 
+To estimate the campaign effect results of Table 12 for different selection functions based on Algorithm
+3, we use the first half of Campaign 3 as training and testing in the second half. Given the samples from Algorithm 2, we construct the targeting functions. All the process is coded in the script [target_alg_eval.m](./../tree/master/Matlab/target_alg_eval.m). 
+
+       alpha_0 = 0.5;
+       N_burnin = 2000;
+       N_samples = 10000 
+       [beta_samples, gamma_d0_samples, gamma_d1_samples,gamma_n_samples]= CE_mixture_features_weight(data_features,N_burnin,N_samples,alpha_0);
+       target_alg_eval;
+
+Lines 75-83 shows the policies we tested to generate the results of Table 12. Option (a) ($Per^+/Per^-$) is the default. To evaluate the other polices you would need uncomment the other options. Similarly, for the case of 
 
 ### Prior Distribution Effect (Table 13)
 
