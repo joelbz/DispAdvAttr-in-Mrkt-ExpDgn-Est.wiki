@@ -2,17 +2,17 @@
 
 ## Introduction
 
-In our paper, we propose a randomized experimental design (section 2) to evaluate the online display ad effect on the probability of online user conversions. To collect this data, we collaborate with AOL (Advertising.com) ad network to run the randomized experiments in their proprietary system. 
+In our paper, we propose a randomized experimental design (section 2) to evaluate the online display ad effect on the probability of online user conversions. To collect this data, we collaborate with AOL (Advertising.com) ad network to run the randomized experiments on their proprietary system. 
 
 In this repository, we provide the Matlab code to replicate the paper results given the aggregate data from a previously run experiment. Consequently, the focus of this code is at the effect estimation and user targeting phases. 
 
 ## Data Description
 
-As described in the section 2.3 of the paper, we randomized all visiting users to a set of publisher websites where the ad is potentially displayed. As a result, the focal ad (or placebo ad) is displayed to a subset of these users in the study group (or placebo group). 
+As described in section 2.3 of the paper, we randomized all visiting users to a set of publisher websites where the ad is potentially displayed. As a result, the focal ad (or placebo ad) is displayed to a subset of these users in the study group (or placebo group). 
 
-As a result of the randomized experiment, we collect the data user conversion and ad exposure indicators for all the visiting users of the study, placebo (in case of Fig 3(d) design), and control groups. We note that all the visiting users must be considered as the experiment population. See section 4.1 of the paper for details of the data collection. 
+As a result of the randomized experiment, we collect the user data conversion and ad exposure indicators for all the visiting users of the study, placebo (in the case of Fig 3(d) design), and control groups. We note that all the visiting users must be considered as the experiment population. See section 4.1 of the paper for details of the data collection. 
 
-In section 3, we consider the two-arm randomized design of Fig 3(c). Algorithm 1 and the results of table 7 require the vector of user counts depicted by Table 3. The vector should be in the ordered displayed by this table as follows:
+In section 3, we consider the two-arm randomized design of Fig 3(c). Algorithm 1 and the results of Table 7 require the vector of user counts depicted in Table 3. The vector should be in the ordered displayed in this table as follows:
 
     % Table 3 data Notation
     %
@@ -26,7 +26,7 @@ In section 3, we consider the two-arm randomized design of Fig 3(c). Algorithm 1
     % vect(5) = N_{1S}^0
     % vect(6) = N_{1S}^1 
 
-For the case of the data analyzed by the paper (Campaign 1 and Campaign 2 of Table 4), we have:
+For the case of the data analyzed in the paper (Campaign 1 and Campaign 2 of Table 4), we have:
 
     % Data Campaign 1
     vect_camp1 = [1560146;400;12010058;2387;5708558;2599];
@@ -34,7 +34,7 @@ For the case of the data analyzed by the paper (Campaign 1 and Campaign 2 of Tab
     % Data Campaign 2
     % vect_camp2 = [2803640;734;18681097;3170;2584728;2685];
 
-We consider the 3-arm randomized design of Fig 3(d) for campaign 3. In this design, we include a Placebo treatment arm to estimate the effect of the campaign presence in the marketplace (see section 2.3). Similar to the notation of Table 3, we assume the user counts of this design based on Table 8 as follows:
+We consider the 3-arm randomized design of Fig 3(d) for campaign 3. In this model, we include a Placebo treatment arm to estimate the effect of the campaign presence in the marketplace (see section 2.3). Similar to the notation of Table 3, we assume the user counts of this design based on Table 8 as follows:
  
     % Table 8 data Notation
     %
@@ -59,7 +59,7 @@ Thus, campaign 3 data (Table 8) becomes:
     % Campaign 3 data
     vect_camp3 = [5492247,8131,9817552,1182,3713430,583,9938896,1246,3618467,607];
 
-Section 5 of the paper employs the user counts of Table 3 estimated for all user feature value combinations assuming these values are discrete (countable). We analyze user demographic features grouped in ranges (e.g. Male, 35-44 years old, 50K-75K). 
+Section 5 of the paper employs the user counts of Table 3 estimated for all user feature value combinations assuming these values are discrete (countable). We analyze demographic user features grouped in ranges (e.g. Male, 35-44 years old, 50K-75K). 
 
 This dataset is needed to execute Algorithms 2,3 and 4 of Appendices E and F. The dataset the code assumes these feature value combinations to be repeated 8 times to capture each of the user counts of Table 3 given a vector. For simplicity, we assume a countset of size 8 (as opposed to the 6 counts of Table 3) to filled the unobserved targeting indicator during the Gibbs sampling process.
   
@@ -73,13 +73,13 @@ This dataset is needed to execute Algorithms 2,3 and 4 of Appendices E and F. Th
     % counters_trans(i*8+7,p+1) = N_{1S}^0
     % counters_trans(i*8+8,p+1) = N_{1S}^1
 
-For instance, if the feature value combinations are 84 (assume the possible feature values are 3,4,7 leading to 3 * 4 * 7=84), then the size of the user counter matrix would be 8*84=672 rows by 3+1=4 (p=3 features + count column). 
+For instance, if the feature value combinations are 84 (assume the possible feature values are 3,4,7 leading to 3 * 4 * 7=84), then the size of the counter user matrix would be 8*84=672 rows by 3+1=4 (p=3 features + count column). 
 
 We are not allowed to share user demographic data, thus we are not providing the data matrix used by the paper.
 
 ## Effect estimation
 
-To execute the model fitting of Eq 5 (Algorithm 1), we will need the user counts of Table 3 as input. For the case of Campaing 1, we can execute the algorithm as follows:
+To execute the model fitting of Eq 5 (Algorithm 1), we use the user counts of Table 3 as input. For the case of Campaing 1, we execute the algorithm as follows:
 
 	vect_camp=[1560146;400;12010058;2387;5708558;2599];
 	alpha_0 = 0.5;
@@ -88,7 +88,7 @@ To execute the model fitting of Eq 5 (Algorithm 1), we will need the user counts
 	N_samples = 10000 
     [psel_samples,theta_11_samples,theta_10_samples,theta_0_samples]=CE_mixture_init(vect_camp,N_burnin,N_samples,alpha_0,beta_0);
 
-The output of the function is a vector of posterior distribution samples for each of the parameters of the model. To estimate credible intervals from these samples, each vector needs to be ordered and we select the appropriate percentiles (5,50,95). For the case of the effect estimation of Eq 7, we could run the following
+The output of the function is a vector of posterior distribution samples for each of the parameters of the model. We estimate the credible intervals from these samples by ordering each vector and selecting the appropriate percentiles (5,50,95). For the case of the effect estimation of Eq 7, we could run the following:
 
     % ----------- Eq 7 Metrics ------------------
     sortDiff = sort(theta_11_samples - theta_10_samples);
@@ -99,7 +99,7 @@ The output of the function is a vector of posterior distribution samples for eac
 
 See [run_mixture_priorAnal.m](./../tree/master/Matlab/run_mixture_priorAnal.m) lines 47-65 for one example of how to use the vectors of samples in the estimation of the effect estimations and their credible intervals.
 
-To estimate the effect estimation of the overall campaign (Eq 6), we aggregate the user counts by the random treatment assignment indicator keeping the conversion indicator (see Section 3.2). We assume Beta prior distributions, which are updated with the user counts. The script Matlab script [AB_campTreat.m](./../tree/master/Matlab/AB_campTreat.m) executes this estimation given the data of Table 3.  
+To estimate the effect estimation of the overall campaign (Eq 6), we aggregate the user counts by the random treatment assignment indicator keeping the conversion indicator (see Section 3.2). We assume Beta prior distributions are updated with the user counts. The script Matlab script [AB_campTreat.m](./../tree/master/Matlab/AB_campTreat.m) executes this estimation given the data of Table 3.  
 
     % For campaign 1 (data)
     outMat=[1560146;400;12010058;2387;5708558;2599];
@@ -114,7 +114,7 @@ To estimate the effect estimation of the overall campaign (Eq 6), we aggregate t
 
 ## User Selection Characterization
 
-Given the output of Algorithm 1 (CE_mixture_init), the user selection metrics (Eqs 9-11), are estimated by [target_eval_func_marg.m](./../tree/master/Matlab/target_eval_func_marg.m) function. 
+Given the output of Algorithm 1 (CE_mixture_init), the user selection metrics (Eqs 9-11) are estimated by [target_eval_func_marg.m](./../tree/master/Matlab/target_eval_func_marg.m) function. 
 
 	vect_camp=[1560146;400;12010058;2387;5708558;2599];
 	alpha_0 = 0.5;
@@ -142,7 +142,7 @@ The output vectors are credible intervals for each of the metrics of section 3.3
 
 ## Effect Estimation Given User Features
 
-To execute the model fitting of Eq 14 (Algorithm 2), we will need the user counts of Table 3 for each feature combination. These feature value combinations need to be repeated 8 times to capture each of the user counts of Table 3 given a vector. For simplicity, we assume a countset of size 8 (as opposed to the 6 counts of Table 3) to filled the unobserved targeting indicator during the Gibbs sampling process.
+To execute the model fitting of Eq 14 (Algorithm 2), we will need the user counts of Table 3 for each feature combination. These feature value combinations need to be repeated eight times to capture each of the user counts of Table 3 given a vector. For simplicity, we assume a count set of size 8 (as opposed to the six counts of Table 3) to filled the unobserved targeting indicator during the Gibbs sampling process.
 
        % Given X_i (i=0:feat_Combinations-1) and p vector size, we assume:
        % Recall user feature data format
@@ -231,9 +231,9 @@ To estimate the campaign effect results of Table 12 for different selection func
        % Now, counters_trans would be the data for the second half of the campaign (testing)
        target_alg_eval;
 
-Lines 75-83 shows the policies we tested to generate the results of Table 12. Option (a) (Per^+/Per^-) is the default. To evaluate the other polices you would need uncomment the other options. Similarly, for the case of w^sig vector lines 100-103 include the different vectors values we tested. The defaults is w^sig=[1,1,1].
+Lines 75-83 shows the policies we tested to generate the results of Table 12. Option (a) (Per^+/Per^-) is the default. To evaluate the other policies you would need uncomment the other options. Similarly, for the case of w^sig vector lines 100-103 include the different vectors values we tested. The defaults is w^sig=[1,1,1].
 
-The Bayesian estimation is run based on the new counters generated from the user targeting policy being tested. This estimation is performed by lines 136-138.
+The Bayesian estimation is run based on the new counters generated by the user targeting policy being tested. This evaluation is performed by lines 136-138.
 
 ### Prior Distribution Effect (Table 13)
 
@@ -255,7 +255,7 @@ Similarly, for campaign 3 use [run_mixture_priorAnal_Camp3.m](./../tree/master/M
 
 ### Estimation Power as Function of Model Parameters (Fig 6)
 
-Figure 6 shows the estimation power as a function of (a) total user population in millions, (b) user selection probability, (c) campaign lift on the users selected for ad exposure. To replicate the following functions would need to be run: 
+Similarly, for campaign 3 use [run_mixture_priorAnal_Camp3.m](./../tree/master/Matlab/run_mixture_priorAnal_Camp3.m). The output is the same as for Campaigns 1 and 2. The difference is that the campaign 3 results of Table 10 are estimated too. 
 
     % Based on the Bayesian Estimation of Algorithm 1
     sim_Fig6_bayesian_Nt     % Fig 6(a)
