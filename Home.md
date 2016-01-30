@@ -184,6 +184,19 @@ To replicate the campaign attribution results of Table 7, we run  [run_mixture_p
     % conf_ATE_D1: credible intervals of the campaign effect on the targeted users
     % conf_lift_D1: credible intervals of the campaign lift on the targeted users
 
+To estimate the effect estimation of the overall campaign (Eq 6), the Matlab script [AB_campTreat.m](./../tree/master/Matlab/AB_campTreat.m) executes this estimation given the data of Table 3.  
+
+    % For campaign 1 (data)
+    outMat=[1560146;400;12010058;2387;5708558;2599];
+    AB_campTreat;
+    % Output Eq 6
+    % ATE_Camp
+    print([lowCD_b,medCD_b,highCD_b])
+    % lift_Camp
+    print([lowCL_b,medCL_b,highCL_b])
+    % Eq 8 (Attribution)
+    print(actAtt_int)
+
 
 ### Selection Effect Testing and Campaign Presence Effect (Table 10)
 
