@@ -201,11 +201,17 @@ To estimate the campaign effect results of Table 12 for different selection func
 
        alpha_0 = 0.5;
        N_burnin = 2000;
-       N_samples = 10000 
+       N_samples = 10000;
+       %
+       % Assuming data_features is the data for the first half of the campaign
        [beta_samples, gamma_d0_samples, gamma_d1_samples,gamma_n_samples]= CE_mixture_features_weight(data_features,N_burnin,N_samples,alpha_0);
+       %
+       % Now, counters_trans would be the data for the second half of the campaign (testing)
        target_alg_eval;
 
-Lines 75-83 shows the policies we tested to generate the results of Table 12. Option (a) ($Per^+/Per^-$) is the default. To evaluate the other polices you would need uncomment the other options. Similarly, for the case of 
+Lines 75-83 shows the policies we tested to generate the results of Table 12. Option (a) (Per^+/Per^-) is the default. To evaluate the other polices you would need uncomment the other options. Similarly, for the case of w^sig vector lines 100-103 include the different vectors values we tested. The defaults is w^sig=[1,1,1].
+
+The Bayesian estimation is run based on the new counters generated from the user targeting policy being tested. This estimation is performed by lines 136-138.
 
 ### Prior Distribution Effect (Table 13)
 
