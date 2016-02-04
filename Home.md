@@ -1,5 +1,3 @@
-(in progress)
-
 ## Introduction
 
 In our paper, we propose a randomized experimental design (section 2) to evaluate the online display ad effect on the probability of online user conversions. To collect this data, we collaborate with AOL (Advertising.com) ad network to run the randomized experiments on their proprietary system. 
